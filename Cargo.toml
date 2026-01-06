@@ -1,0 +1,31 @@
+[package]
+name = "yam-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Olatunbosun Oyeleke <olatunbosunoyeleke@hotmail.com>"]
+description = "A lightweight Bitcoin P2P network explorer"
+homepage = "https://github.com/olatunbosunoyeleke94/yam-rs"
+repository = "https://github.com/olatunbosunoyeleke94/yam-rs"
+license = "MIT OR Apache-2.0"  # Common dual license
+keywords = ["bitcoin", "p2p", "network", "explorer", "latency", "cli"]
+categories = ["cryptocurrency", "network-programming"]
+readme = "README.md"
+
+
+
+[dependencies]
+bitcoin = { version = "0.32", features = ["std"] }  # Core types, messages, constants
+tokio = { version = "1", features = ["full"] }      # Async runtime for connections
+clap = { version = "4", features = ["derive"] }     # CLI parsing
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"                                    # For future exports
+thiserror = "1"                                     # Nice errors
+rand = "0.8"					    # Random, Nonces.
+colored = "2"
+comfy-table = "7"
+maxminddb = "0.27.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+assert_cmd = "2"
+predicates = "3"
